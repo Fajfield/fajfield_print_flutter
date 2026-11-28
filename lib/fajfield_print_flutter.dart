@@ -37,12 +37,7 @@ class FlutterTextRenderer implements TextRenderer {
   }
 
   @override
-  Future<double> measure(String text, TextStyleSpec style) async {
-    final p = _para(text, style);
-    final w = p.maxIntrinsicWidth;
-    p.dispose();
-    return w;
-  }
+  Future<double> measure(String text, TextStyleSpec style) async => _para(text, style).maxIntrinsicWidth;
 
   @override
   Future<MonoBitmap> draw(String text, TextStyleSpec style) async {
@@ -56,9 +51,7 @@ class FlutterTextRenderer implements TextRenderer {
     final pic = rec.endRecording();
     final img = await pic.toImage(w, h);
     final bytes = await img.toByteData(format: ui.ImageByteFormat.rawRgba);
-    pic.dispose();
     img.dispose();
-    p.dispose();
     final out = MonoBitmap(w, h);
     if (bytes == null) return out;
     for (var y = 0; y < h; y++) {

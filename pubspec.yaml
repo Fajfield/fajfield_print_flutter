@@ -1,0 +1,16 @@
+name: fajfield_print_flutter
+description: Flutter add-on for fajfield_print. Prints text in any language with the phone's fonts, plus a print preview and a debug panel.
+version: 0.1.0
+homepage: https://fajfield.com/developers/
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  fajfield_print: ^0.1.0
+  # while developing in this repo:
+  # fajfield_print:
+  #   path: ../fajfield_print
